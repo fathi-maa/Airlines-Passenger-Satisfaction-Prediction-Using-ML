@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airlines Passenger Satisfaction Prediction</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/css/styleinput.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5));
+            backdrop-filter: blur(5px);
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        .container {
+            width: 80%; /* Increased width */
+            max-width: 900px; /* Maximum width */
+            margin: 50px auto; /* Center the container */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        h1 {
+            margin-bottom: 30px;
+            color: #007bff;
+        }
+        .form-group label {
+            font-weight: bold;
+            color: #343a40;
+        }
+        input.form-control, select.form-control {
+            background-color: rgba(255, 255, 255, 0.9); /* Increased opacity */
+            color: #343a40;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+        select.form-control {
+            padding-right: 30px; /* Add padding to the right for better visibility */
+        }
+        input.form-control::placeholder, select.form-control option {
+            color: #6c757d;
+        }
+        .button-group {
+            margin-top: 30px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="text-center">Passenger Satisfaction Info</h1>
+        <form id="loan-form" method="POST" action="/result">
+            <div class="form-row">
+                
+                <div class="form-group col-md-6">
+                    <label for="Gender">Gender:</label>
+                    <select class="form-control" name="Gender" id="Gender" required>
+                        <option value="-1" selected>--- Select ---</option>
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="age"> Age:</label>
+                    <input type="number" class="form-control" id="age" name="age" placeholder="Enter age" required>
+                </div>
+            </div>
+            <div class="form-row">
+               
+                <div class="form-group col-md-6">
+                    <label for="type_of_travel">Type of Travel:</label>
+                    <select class="form-control" name="type_of_travel" id="type_of_travel" required>
+                        <option value="-1" selected>--- Select ---</option>
+                        <option value="0">Personal Travel</option>
+                        <option value="1">Business Travel</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="customer_class">Customer class:</label>
+                    <select class="form-control" name="customer_class" id="customer_class" required>
+                        <option value="-1" selected>--- Select ---</option>
+                        <option value="0">Echo</option>
+                        <option value="1">Echo plus</option>
+                        <option value="2">Business</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="inflight_wifi_service">Inflight wifi service:</label>
+                    <input type="number" class="form-control" id="inflight_wifi_service" name="inflight_wifi_service" placeholder="Enter inflight_wifi_service (0-5)" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="ease_of_online_booking">Easiness of online booking:</label>
+                    <input type="number" class="form-control" id="ease_of_online_booking" name="ease_of_online_booking" placeholder="Enter ease_of_online_booking (0-5)" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="food_and_drink">Food and drink:</label>
+                    <input type="number" class="form-control" id="food_and_drink" name="food_and_drink" placeholder="Enter food_and_drink (0-5)" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="online_boarding">Online Boarding :</label>
+                    <input type="number" class="form-control" id="online_boarding" name="online_boarding" placeholder="Enter online_boarding (0-5)" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="seat_comfort">seat comfort:</label>
+                    <input type="number" class="form-control" id="seat_comfort" name="seat_comfort" placeholder="Enter seat_comfort (0-5)" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="inflight_entertainment">Inflight entertainment:</label>
+                    <input type="number" class="form-control" id="inflight_entertainment" name="inflight_entertainment" placeholder="Enter inflight_entertainment (0-5)" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="leg_room_service">Legroom service:</label>
+                    <input type="number" class="form-control" id="leg_room_service" name="leg_room_service" placeholder="Enter leg_room_service (0-5)" required>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="baggage_handling">Baggage handling:</label>
+                    <input type="number" class="form-control" id="baggage_handling" name="baggage_handling" placeholder="Enter baggage_handling (0-5)" required>
+                </div>
+            </div>
+            <div class="button-group text-center">
+                <button type="submit" class="btn btn-primary">Predict</button>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='/'">Home</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
